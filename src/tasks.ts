@@ -37,3 +37,10 @@ export function move(tasks: Task[], id: string, to: Status): Task[] {
 export function overdue(tasks: Task[], today: string): Task[] {
   return tasks.filter((t) => t.status !== "done" && !!t.dueDate && t.dueDate < today);
 }
+
+/** Share of a person's open tasks that are overdue, as a whole percent. */
+export function overdueShare(tasks: Task[], who: string, today: string): number {
+  const mine = tasks.filter((t) => t.assignee === who);
+  const late = mine.filter((t) => !!t.dueDate && t.dueDate < today);
+  return Math.round((late.length / mine.length) * 100);
+}
