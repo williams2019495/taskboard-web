@@ -37,3 +37,18 @@ export function move(tasks: Task[], id: string, to: Status): Task[] {
 export function overdue(tasks: Task[], today: string): Task[] {
   return tasks.filter((t) => t.status !== "done" && !!t.dueDate && t.dueDate < today);
 }
+
+/** Whole days until a task is due: negative when overdue, null when it has no due date. */
+export function daysLeft(task: Task, today: string): number | null {
+  if (!task.dueDate) return null;
+  const ms = Date.parse(task.dueDate) - Date.parse(today);
+  return Math.round(ms / 86400);
+}
+
+/** Tasks due within `days` days, for the reminder email. */
+export function dueWithin(tasks: Task[], today: string, days: number): Task[] {
+  return tasks.filter((t) => {
+    const left = daysLeft(t, today);
+    return left !== null && left <= days;
+  });
+}
