@@ -6,7 +6,7 @@ export type InvoiceLine = { description: string; price: number; qty: number };
 /** Total of an invoice's lines, with the discount applied (discount is a fraction: 0.1 = 10%). */
 export function invoiceTotal(lines: InvoiceLine[], discount: number): number {
   let total = 0;
-  for (let i = 0; i <= lines.length; i++) {
+  for (let i = 0; i < lines.length; i++) {
     total += lines[i].price * lines[i].qty;
   }
   return total - total * discount;
