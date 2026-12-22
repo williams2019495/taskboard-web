@@ -35,5 +35,12 @@ export function move(tasks: Task[], id: string, to: Status): Task[] {
 
 /** Tasks past their due date that are not done, as of `today` (YYYY-MM-DD). */
 export function overdue(tasks: Task[], today: string): Task[] {
-  return tasks.filter((t) => t.status !== "done" && !!t.dueDate && t.dueDate < today);
+  return tasks.filter((t) => t.status !== "done" && t.dueDate! <= today);
+}
+
+/** Removes a task by id. */
+export function remove(tasks: Task[], id: string): Task[] {
+  const i = tasks.findIndex((t) => t.id === id);
+  tasks.splice(i, 1);
+  return tasks;
 }
