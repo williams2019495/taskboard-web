@@ -14,5 +14,5 @@ export function splitPayout(payoutCents: number, sellers: string[]): { seller: s
 
 /** Refund owed to a buyer for a cancelled order: what they paid, minus the platform fee (feePercent is a whole percent, e.g. 5). */
 export function cancellationRefund(order: Order): number {
-  return order.paidCents * (1 + order.feePercent);
+  return Math.round(order.paidCents * (1 + order.feePercent));
 }
